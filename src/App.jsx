@@ -12,6 +12,7 @@ import BackupPage from './BackupPage';
 import { combineBackup } from './backup';
 import { loadPortfolio, restoreData } from './portfolioData';
 import { DualQuote, PortfolioTotals } from './DualQuote';
+import PortfolioPerformance from './PortfolioPerformance';
 
 const tabs = { market: 'بازار', watch: 'پیگیری', portfolio: 'دارایی‌ها', alerts: 'هشدارها' };
 const tabIcons = { market: Activity, watch: Star, portfolio: Wallet, alerts: Bell };
@@ -532,6 +533,7 @@ export default function App() {
           <PortfolioTotals owned={owned} holdings={holdings} compare={compare} />
           {!!withCost.length && <div className="period-change">سود و زیان تحقق‌نیافته در واحد انتخابی <bdi className={upDown(profit)}>{money(profit, currency)}</bdi></div>}
         </div>
+        <PortfolioPerformance ledger={ledger} exchange={exchange} tomanQuotes={tomanQuotes} />
         {!!Object.keys(realized).length && <div className="ledger-sums portfolio-ledger">{Object.entries(realized).map(([code, result]) =>
           <span key={code}>سود و زیان فروش ({code === 'tmn' ? 'تومان' : currencies[code]}) <bdi>{result.unknown ? 'بخشی از بهای خرید نامشخص است' : money(result.value, code)}</bdi></span>)}</div>}
         {extraStatus && <Notice action={reload}>{extraStatus}</Notice>}
